@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Discover quotes from the Bible and Harry Potter filtered by emotional themes — hope, love, courage, and more."
+    />
+    <title>Sacred Words — Quotes for Every Season</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body data-source="bible">
+    <!-- ── Header ────────────────────────────────────────────────────── -->
+    <header>
+      <div class="header-title">
+        <h1>Sacred Words</h1>
+        <p>Wisdom for every season</p>
+      </div>
+
+      <div
+        class="source-toggle"
+        role="group"
+        aria-label="Select quote source"
+      >
+        <button
+          class="toggle-btn active"
+          data-source="bible"
+          aria-pressed="true"
+        >
+          📖 Bible
+        </button>
+        <button
+          class="toggle-btn"
+          data-source="harry-potter"
+          aria-pressed="false"
+        >
+          ⚡ Harry Potter
+        </button>
+      </div>
+    </header>
+
+    <!-- ── Main content ──────────────────────────────────────────────── -->
+    <main>
+      <!-- Theme selector -->
+      <section class="themes-section" aria-labelledby="themes-heading">
+        <h2 id="themes-heading">What&rsquo;s on your heart?</h2>
+        <p class="themes-hint">Select one or more themes to filter quotes</p>
+        <div
+          class="themes-grid"
+          id="themesGrid"
+          role="group"
+          aria-label="Emotional themes"
+        ></div>
+      </section>
+
+      <!-- Quote carousel -->
+      <section
+        class="quotes-section"
+        id="quotesSection"
+        aria-labelledby="quotes-heading"
+        aria-live="polite"
+      >
+        <div class="results-bar">
+          <span id="resultsCount" class="results-count" aria-live="polite"></span>
+        </div>
+
+        <div
+          class="quote-viewport"
+          id="quoteViewport"
+          role="region"
+          aria-label="Quote carousel — swipe or use arrow buttons to navigate"
+        >
+          <div class="quote-track" id="quoteTrack"></div>
+        </div>
+
+        <nav class="quote-nav" aria-label="Quote navigation">
+          <button
+            class="nav-btn"
+            id="prevBtn"
+            aria-label="Previous quote"
+            disabled
+          >
+            &#8592;
+          </button>
+          <div class="dots-container" id="dotsContainer" aria-hidden="true"></div>
+          <button
+            class="nav-btn"
+            id="nextBtn"
+            aria-label="Next quote"
+          >
+            &#8594;
+          </button>
+        </nav>
+      </section>
+
+      <!-- Empty state -->
+      <div
+        class="empty-state"
+        id="emptyState"
+        hidden
+        role="status"
+        aria-live="polite"
+      >
+        <div class="empty-icon" aria-hidden="true">🌿</div>
+        <p>No quotes found for the selected combination.</p>
+        <p>Try different themes or switch to another source.</p>
+      </div>
+    </main>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

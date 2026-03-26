@@ -1,0 +1,471 @@
+/* ── Variables ────────────────────────────────────────────────────────────── */
+:root {
+  /* Bible palette */
+  --b-bg:         #fdf8ed;
+  --b-card:       #fffdf5;
+  --b-primary:    #8b5e14;
+  --b-accent:     #c9920a;
+  --b-tag-bg:     #fef3dc;
+  --b-tag-text:   #7a4f0e;
+  --b-toggle-bg:  #e8d9b5;
+  --b-dot:        #c9920a;
+  --b-border:     #e8d4a0;
+  --b-shadow:     rgba(139, 94, 20, 0.12);
+  --b-header-bg:  linear-gradient(135deg, #6b4513 0%, #9b6e1a 100%);
+
+  /* Harry Potter palette */
+  --hp-bg:        #f5f0ff;
+  --hp-card:      #fdfaff;
+  --hp-primary:   #5b21b6;
+  --hp-accent:    #7c3aed;
+  --hp-tag-bg:    #ede9fe;
+  --hp-tag-text:  #4c1d95;
+  --hp-toggle-bg: #ddd6fe;
+  --hp-dot:       #7c3aed;
+  --hp-border:    #c4b5fd;
+  --hp-shadow:    rgba(91, 33, 182, 0.12);
+  --hp-header-bg: linear-gradient(135deg, #3b0764 0%, #6d28d9 100%);
+
+  /* Shared */
+  --radius-sm:    0.5rem;
+  --radius-md:    1rem;
+  --radius-lg:    1.5rem;
+  --radius-pill:  9999px;
+  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-body:    "Lato", "Segoe UI", system-ui, sans-serif;
+  --transition:   0.25s ease;
+}
+
+/* ── Reset & base ─────────────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  min-height: 100dvh;
+  transition: background-color var(--transition);
+}
+
+/* ── Source-mode theming ──────────────────────────────────────────────────── */
+body[data-source="bible"],
+body:not([data-source]) {
+  --bg:         var(--b-bg);
+  --card:       var(--b-card);
+  --primary:    var(--b-primary);
+  --accent:     var(--b-accent);
+  --tag-bg:     var(--b-tag-bg);
+  --tag-text:   var(--b-tag-text);
+  --toggle-bg:  var(--b-toggle-bg);
+  --dot-color:  var(--b-dot);
+  --border:     var(--b-border);
+  --shadow:     var(--b-shadow);
+  --header-bg:  var(--b-header-bg);
+  background-color: var(--b-bg);
+}
+
+body[data-source="harry-potter"] {
+  --bg:         var(--hp-bg);
+  --card:       var(--hp-card);
+  --primary:    var(--hp-primary);
+  --accent:     var(--hp-accent);
+  --tag-bg:     var(--hp-tag-bg);
+  --tag-text:   var(--hp-tag-text);
+  --toggle-bg:  var(--hp-toggle-bg);
+  --dot-color:  var(--hp-dot);
+  --border:     var(--hp-border);
+  --shadow:     var(--hp-shadow);
+  --header-bg:  var(--hp-header-bg);
+  background-color: var(--hp-bg);
+}
+
+/* ── Header ───────────────────────────────────────────────────────────────── */
+header {
+  background: var(--header-bg);
+  color: #fff;
+  padding: 1.25rem 1.25rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-items: center;
+  text-align: center;
+}
+
+.header-title h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 5vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+}
+
+.header-title p {
+  margin-top: 0.25rem;
+  font-size: 0.9rem;
+  opacity: 0.85;
+  font-style: italic;
+  letter-spacing: 0.04em;
+}
+
+/* Source toggle pill */
+.source-toggle {
+  display: flex;
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: var(--radius-pill);
+  padding: 4px;
+  gap: 0;
+}
+
+.toggle-btn {
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-pill);
+  color: rgba(255, 255, 255, 0.8);
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0.45rem 1.1rem;
+  transition: background var(--transition), color var(--transition);
+  white-space: nowrap;
+}
+
+.toggle-btn.active {
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--primary);
+}
+
+.toggle-btn:not(.active):hover {
+  background: rgba(255, 255, 255, 0.25);
+  color: #fff;
+}
+
+/* ── Main layout ──────────────────────────────────────────────────────────── */
+main {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 2rem;
+}
+
+/* ── Themes section ───────────────────────────────────────────────────────── */
+.themes-section {
+  margin-bottom: 1.75rem;
+}
+
+.themes-section h2 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--primary);
+  margin-bottom: 0.25rem;
+}
+
+.themes-hint {
+  font-size: 0.8rem;
+  color: #888;
+  margin-bottom: 0.9rem;
+}
+
+.themes-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.theme-btn {
+  align-items: center;
+  background: #fff;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-pill);
+  color: var(--primary);
+  cursor: pointer;
+  display: inline-flex;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 500;
+  gap: 0.35rem;
+  padding: 0.4rem 0.85rem;
+  transition: background var(--transition), border-color var(--transition),
+    color var(--transition), box-shadow var(--transition),
+    transform 0.1s ease;
+  user-select: none;
+}
+
+.theme-btn:hover {
+  background: var(--tag-bg);
+  border-color: var(--accent);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 6px var(--shadow);
+}
+
+.theme-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  box-shadow: 0 2px 8px var(--shadow);
+}
+
+.theme-emoji {
+  font-size: 1rem;
+  line-height: 1;
+}
+
+/* ── Quotes section ───────────────────────────────────────────────────────── */
+.quotes-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.results-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.results-count {
+  font-size: 0.8rem;
+  color: #888;
+  font-weight: 500;
+}
+
+/* Carousel viewport */
+.quote-viewport {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.quote-viewport:active {
+  cursor: grabbing;
+}
+
+.quote-track {
+  display: flex;
+  align-items: stretch;
+  will-change: transform;
+}
+
+/* Quote card */
+.quote-card {
+  flex-shrink: 0;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 4px 20px var(--shadow), 0 1px 4px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 260px;
+  padding: 2rem 1.75rem 1.5rem;
+  transition: box-shadow var(--transition);
+}
+
+blockquote {
+  border: none;
+  margin: 0;
+  padding: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.25rem;
+}
+
+.quote-text {
+  color: #2d2d2d;
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 3vw, 1.2rem);
+  font-style: italic;
+  line-height: 1.75;
+  text-align: center;
+}
+
+.quote-ref {
+  color: var(--primary);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-style: normal;
+  font-weight: 600;
+  text-align: center;
+  letter-spacing: 0.02em;
+}
+
+.quote-theme-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  justify-content: center;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.quote-theme-tag {
+  background: var(--tag-bg);
+  border-radius: var(--radius-pill);
+  color: var(--tag-text);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.25rem 0.6rem;
+  letter-spacing: 0.02em;
+}
+
+/* ── Navigation bar ───────────────────────────────────────────────────────── */
+.quote-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 0.25rem 0;
+}
+
+.nav-btn {
+  align-items: center;
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 50%;
+  color: var(--primary);
+  cursor: pointer;
+  display: flex;
+  font-size: 1.1rem;
+  height: 2.4rem;
+  justify-content: center;
+  line-height: 1;
+  transition: background var(--transition), border-color var(--transition),
+    transform 0.1s ease, box-shadow var(--transition);
+  width: 2.4rem;
+}
+
+.nav-btn:hover:not(:disabled) {
+  background: var(--tag-bg);
+  border-color: var(--accent);
+  box-shadow: 0 2px 8px var(--shadow);
+  transform: scale(1.05);
+}
+
+.nav-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.35;
+}
+
+.dots-container {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 2rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  max-width: 200px;
+}
+
+.dot {
+  background: #d1d5db;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  height: 0.5rem;
+  padding: 0;
+  transition: background var(--transition), transform var(--transition),
+    width var(--transition);
+  width: 0.5rem;
+}
+
+.dot.active {
+  background: var(--dot-color);
+  transform: scale(1.25);
+  width: 1.25rem;
+  border-radius: var(--radius-pill);
+}
+
+.dot:hover:not(.active) {
+  background: var(--accent);
+  transform: scale(1.1);
+}
+
+.quote-counter {
+  color: var(--primary);
+  font-size: 0.875rem;
+  font-weight: 600;
+  min-width: 3rem;
+  text-align: center;
+}
+
+/* ── Empty state ──────────────────────────────────────────────────────────── */
+.empty-state {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 3rem 1rem;
+  text-align: center;
+}
+
+.empty-icon {
+  font-size: 3rem;
+}
+
+.empty-state p {
+  color: #6b7280;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.empty-state p:first-of-type {
+  font-weight: 600;
+  color: #374151;
+}
+
+/* ── Responsive adjustments ───────────────────────────────────────────────── */
+@media (min-width: 480px) {
+  header {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: left;
+    padding: 1.5rem 2rem 1.75rem;
+  }
+
+  main {
+    padding: 2rem 1.5rem 3rem;
+  }
+
+  .quote-card {
+    min-height: 280px;
+    padding: 2.5rem 2.25rem 2rem;
+  }
+}
+
+@media (min-width: 768px) {
+  main {
+    padding: 2.5rem 2rem 4rem;
+  }
+
+  .quote-card {
+    min-height: 300px;
+  }
+}
+
+/* ── Accessibility ────────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
